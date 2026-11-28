@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/Skitourer/familly_meals_planner/compare/v1.11.0...v1.11.1) (2026-11-28)
+
+
+### Corrections
+
+* planification possible avec un catalogue de plusieurs centaines de plats ([#80](https://github.com/Skitourer/familly_meals_planner/issues/80)) ([b7b8485](https://github.com/Skitourer/familly_meals_planner/commit/b7b848537c3a8529d749f2301aff7eea50ae62c3))
+
 ## [1.11.0](https://github.com/Skitourer/familly_meals_planner/compare/v1.10.0...v1.11.0) (2026-11-28)
 
 
