@@ -129,7 +129,12 @@ figés et ne puisent plus dans le placard.
 ## 6. Résolution et alternatives
 
 CP-SAT trouve la solution optimale en 1 à 3 secondes (environ 700 variables binaires pour une
-semaine complète ; limite fixée à 10 s).
+semaine complète avec 50 plats, 3 700 avec 250 ; limite fixée à 10 s). Deux étapes coûteuses
+de la présolution (sondage des variables, recherche de recouvrements entre grandes
+contraintes linéaires) sont désactivées : avec quelques centaines de plats, elles dépassaient
+à elles seules la limite sur Raspberry Pi, sans améliorer l'optimum. Si la limite est
+atteinte avant toute solution, l'erreur l'indique (« manqué de temps ») au lieu d'accuser les
+plats verrouillés.
 
 Pour **remplacer un repas**, tous les autres repas sont figés et le créneau est re-résolu
 plusieurs fois en interdisant à chaque fois les plats déjà trouvés : on obtient les 5

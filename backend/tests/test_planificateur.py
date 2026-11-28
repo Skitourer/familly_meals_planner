@@ -78,8 +78,16 @@ def test_absents_et_verrous(cat: Catalogue):
 
 def test_verrous_contradictoires(cat: Catalogue):
     creneaux = semaine(p0midi="omelette-champignons", p3soir="omelette-champignons")
-    with pytest.raises(ErreurPlanification):
+    with pytest.raises(ErreurPlanification, match="verrouillés"):
         planifier(creneaux, cat, ContextePlanification(mois=5))
+
+
+def test_temps_ecoule_n_est_pas_presente_comme_impossible(cat: Catalogue):
+    # Un gros catalogue sur un petit serveur peut épuiser le temps avant toute solution :
+    # le message ne doit pas accuser des verrous qui n'existent pas.
+    with pytest.raises(ErreurPlanification, match="temps") as erreur:
+        planifier(semaine(), cat, ContextePlanification(mois=5, duree_max_s=0))
+    assert "verrouillés" not in str(erreur.value)
 
 
 def test_les_notes_comptent(cat: Catalogue):
