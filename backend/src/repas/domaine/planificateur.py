@@ -279,7 +279,17 @@ class _Modele:
         solveur.parameters.max_time_in_seconds = self.ctx.duree_max_s
         solveur.parameters.num_workers = 8
         solveur.parameters.random_seed = self.ctx.graine % 1000
+        # Avec quelques centaines de plats, ces deux étapes de la présolution prenaient
+        # l'essentiel du temps (2,2 s sur PC, plus de 10 s sur Raspberry Pi) sans changer
+        # l'optimum trouvé ; sans elles, la présolution tombe à 0,3 s.
+        solveur.parameters.cp_model_probing_level = 0
+        solveur.parameters.find_big_linear_overlap = False
         statut = solveur.solve(self.modele)
+        if statut == cp_model.UNKNOWN:
+            raise ErreurPlanification(
+                "Le calcul a manqué de temps avant de trouver un planning : réessayez, ou "
+                "réduisez le catalogue si cela se reproduit."
+            )
         if statut not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             raise ErreurPlanification(
                 "Aucun planning possible : vérifiez les plats verrouillés (un même plat "
