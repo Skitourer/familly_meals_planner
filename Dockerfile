@@ -20,7 +20,7 @@ COPY backend/ ./
 RUN uv sync --frozen --no-dev
 
 # --- Étape 3 : image finale, sans outils de compilation ---------------------------------
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm
 RUN useradd --create-home --uid 1000 famille
 WORKDIR /app
 COPY --from=dependances --chown=famille /app/backend /app/backend
